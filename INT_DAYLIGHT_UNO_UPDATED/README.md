@@ -23,6 +23,9 @@ INT_DAYLIGHT_UNO_UPDATED/
 │   └── ESP_WIFI_CLOCK5.ino                          ← ESP8266: Wi-Fi app + NTP/GPS time → UNO
 ├── international_clock_uno_7seg_start12/
 │   └── international_clock_uno_7seg_start12.ino     ← ATmega328P / UNO: RTC + DST + board frames
+├── circuit/
+│   ├── INT_DAYLIGHT_Circuit_Diagram.pdf             ← circuit diagram (page 1) + system overview (page 2)
+│   └── tools/gen_int_daylight.py                    ← draws the PDF
 └── README.md
 ```
 
@@ -75,6 +78,8 @@ All time is carried and stored as **UTC**. Only the UNO adds the time-zone offse
 ---
 
 ## Wiring
+
+**Circuit diagram:** [`circuit/INT_DAYLIGHT_Circuit_Diagram.pdf`](circuit/INT_DAYLIGHT_Circuit_Diagram.pdf) — page 1 is the full wiring (GPS, ESP8266, ATmega328P with crystal/reset, 12/24 h switch, GPS LED, DS3231, RS485 driver and the 6 boards), page 2 the system overview. To redraw it: `pip install cairosvg pypdf`, then `python3 circuit/tools/gen_int_daylight.py circuit`.
 
 ### ESP8266 (`ESP_WIFI_CLOCK5`)
 
