@@ -48,7 +48,7 @@ countdown_countup_timer_7segment/
     ├── Timer_UNO/
     │   └── Timer_UNO.ino                      ← UNO: timer logic + RTC memory
     ├── WorldClock_Display_m8_8MHz.c           ← ATmega8 display source (C, avr-gcc)
-    └── WorldClock_Display_m8_8MHz_noDP_v2.hex ← ATmega8 display, ready-to-flash image
+    └── ATmega8_7Segment_Display_8MHz_noDP_v2.hex ← ATmega8 display, ready-to-flash image
 ```
 
 > The inner folder name is spelled `coundown_…` in the source archive. It is
@@ -256,7 +256,7 @@ firmware must be built with the matching `DISPLAY_ADDR`.
 
 - **`WorldClock_Display_m8_8MHz.c`**: C source, rebuilt from the original hex.
   Its header comment describes the behaviour.
-- **`WorldClock_Display_m8_8MHz_noDP_v2.hex`**: image ready to flash. The
+- **`ATmega8_7Segment_Display_8MHz_noDP_v2.hex`**: image ready to flash. The
   "noDP" build has the decimal points switched off.
 
 Behaviour, as set in the source:
@@ -368,7 +368,7 @@ Flash the prebuilt hex and set the fuses with an ISP programmer (USBasp shown):
 
 ```bash
 avrdude -c usbasp -p m8 -U lfuse:w:0xE4:m -U hfuse:w:0xD9:m
-avrdude -c usbasp -p m8 -U flash:w:WorldClock_Display_m8_8MHz_noDP_v2.hex:i
+avrdude -c usbasp -p m8 -U flash:w:ATmega8_7Segment_Display_8MHz_noDP_v2.hex:i
 ```
 
 Or build from source after editing `DISPLAY_ADDR`, `DP_MASK` or `TIMEOUT_MS`:
