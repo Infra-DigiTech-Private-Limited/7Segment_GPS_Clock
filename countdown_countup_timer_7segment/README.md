@@ -8,7 +8,7 @@ three parts:
 |------|------|----------|-----|
 | Web controller | ESP8266 | `Timer_ESP2/Timer_ESP2.ino` | Wi-Fi hotspot and phone control page; sends commands over UART |
 | Main controller | Arduino UNO / ATmega328 | `Timer_UNO/Timer_UNO.ino` | Runs the timer, saves its state in the RTC, sends the time to the display every second |
-| Display board | ATmega8 @ 8 MHz | `WorldClock_Display_m8_8MHz.c` / `.hex` | Receives the time frame and multiplexes the 6 digits |
+| Display board | ATmega8 @ 8 MHz | `ATmega8_7Segment_Display_8MHz.c` / `_noDP_v2.hex` | Receives the time frame and multiplexes the 6 digits |
 
 The timer runs on the UNO, so it keeps running if the phone disconnects. The
 UNO saves the timer state to a DS3231 or DS1307 RTC module. After a power cut
@@ -47,8 +47,8 @@ countdown_countup_timer_7segment/
     │   └── Timer_ESP2.ino                     ← ESP8266: Wi-Fi AP + web page
     ├── Timer_UNO/
     │   └── Timer_UNO.ino                      ← UNO: timer logic + RTC memory
-    ├── WorldClock_Display_m8_8MHz.c          ← ATmega8 display source (C, avr-gcc)
-    └── ATmega8_7Segment_Display_8MHz_noDP_v2.hex← ATmega8 display, ready-to-flash image
+    ├── ATmega8_7Segment_Display_8MHz.c          ← ATmega8 display source (C, avr-gcc)
+    └── ATmega8_7Segment_Display_8MHz_noDP_v2.hex ← ATmega8 display, ready-to-flash image
 ```
 
 > The inner folder name is spelled `coundown_…` in the source archive. It is
@@ -254,7 +254,7 @@ firmware must be built with the matching `DISPLAY_ADDR`.
 
 ## 6. ATmega8 display firmware
 
-- **`WorldClock_Display_m8_8MHz.c`**: C source, rebuilt from the original hex.
+- **`ATmega8_7Segment_Display_8MHz.c`**: C source, rebuilt from the original hex.
   Its header comment describes the behaviour.
 - **`ATmega8_7Segment_Display_8MHz_noDP_v2.hex`**: image ready to flash. The
   "noDP" build has the decimal points switched off.
@@ -374,7 +374,7 @@ avrdude -c usbasp -p m8 -U flash:w:ATmega8_7Segment_Display_8MHz_noDP_v2.hex:i
 Or build from source after editing `DISPLAY_ADDR`, `DP_MASK` or `TIMEOUT_MS`:
 
 ```bash
-avr-gcc -mmcu=atmega8 -Os -DF_CPU=8000000UL -o display.elf WorldClock_Display_m8_8MHz.c
+avr-gcc -mmcu=atmega8 -Os -DF_CPU=8000000UL -o display.elf ATmega8_7Segment_Display_8MHz.c
 avr-objcopy -O ihex -R .eeprom display.elf display.hex
 avrdude -c usbasp -p m8 -U flash:w:display.hex:i
 ```
@@ -440,7 +440,7 @@ Worked example:
 | `RTC_TYPE` | `1` | 1 = DS3231 + 24C32, 2 = DS1307 |
 | `RTC_ADDR` / `EEPROM_ADDR` | `0x68` / `0x57` | I²C addresses |
 
-### `WorldClock_Display_m8_8MHz.c`
+### `ATmega8_7Segment_Display_8MHz.c`
 
 | Constant | Default | Purpose |
 |----------|---------|---------|
