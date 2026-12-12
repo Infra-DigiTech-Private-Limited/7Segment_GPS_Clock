@@ -47,8 +47,8 @@ countdown_countup_timer_7segment/
     │   └── Timer_ESP2.ino                     ← ESP8266: Wi-Fi AP + web page
     ├── Timer_UNO/
     │   └── Timer_UNO.ino                      ← UNO: timer logic + RTC memory
-    ├── WorldClock_Display_m8_8MHz.c           ← ATmega8 display source (C, avr-gcc)
-    └── ATmega8_7Segment_Display_8MHz_noDP_v2.hex ← ATmega8 display, ready-to-flash image
+    ├── WorldClock_Display_m8_8MHz.c          ← ATmega8 display source (C, avr-gcc)
+    └── ATmega8_7Segment_Display_8MHz_noDP_v2.hex← ATmega8 display, ready-to-flash image
 ```
 
 > The inner folder name is spelled `coundown_…` in the source archive. It is
